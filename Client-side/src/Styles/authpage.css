@@ -1,0 +1,168 @@
+/* ===============================
+   Royal Booster Awards Theme
+   Auth Page Stylesheet (Upgraded)
+================================== */
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Libre+Baskerville:wght@700&family=Lato:wght@400;700&family=Montserrat:wght@700&display=swap');
+
+/* Color Variables */
+:root {
+  --gold: #D4AF37;
+  --deep-brown: #2C1A12;
+  --burgundy: #800020;
+  --ivory: #FDF6E3;
+  --light-gray: #f9f9f9;
+
+  --font-brand: 'Cinzel Decorative', serif;
+  --font-heading: 'Libre Baskerville', serif;
+  --font-body: 'Lato', sans-serif;
+  --font-button: 'Montserrat', sans-serif;
+}
+
+/* Page Wrapper */
+.auth-container-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--burgundy) 40%, var(--deep-brown) 100%);
+  background-color: var(--deep);
+  padding: 1rem;
+}
+
+/* Auth Card */
+.auth-container {
+  background-color: #fff;
+  width: 100%;
+  max-width: 420px;
+  padding: 2.5rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+  font-family: var(--font-body);
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Tabs */
+.auth-tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--gold);
+}
+
+.auth-tabs button {
+  flex: 1;
+  padding: 0.9rem 1rem;
+  font-family: var(--font-button);
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  background: #fff;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.auth-tabs button.active {
+  background: var(--burgundy);
+  color: #fff;
+}
+
+.auth-tabs button:hover:not(.active) {
+  background-color: var(--gold);
+  color: var(--deep-brown);
+}
+
+/* Form */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-input {
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.2rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: var(--light-gray);
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.auth-input:focus {
+  border-color: var(--gold);
+  background-color: #fff;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
+}
+
+/* Error Message */
+.auth-error {
+  color: var(--burgundy);
+  font-size: 14px;
+  margin-bottom: 1rem;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* Submit Button */
+.auth-form button[type="submit"] {
+  background: linear-gradient(135deg, var(--burgundy), var(--deep-brown));
+  color: #fff;
+  font-family: var(--font-button);
+  font-size: 15px;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 0.85rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.auth-form button[type="submit"]:hover {
+  background: var(--gold);
+  color: var(--deep-brown);
+  transform: translateY(-2px);
+}
+
+/* Loading State */
+.auth-form button[disabled] {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Switch Text */
+.auth-switch-text {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.auth-switch-link {
+  color: var(--burgundy);
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.auth-switch-link:hover {
+  color: var(--gold);
+}
+
+/* Small Screens */
+@media (max-width: 568px) {
+  .auth-container {
+    padding: 2rem 1.2rem;
+  }
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

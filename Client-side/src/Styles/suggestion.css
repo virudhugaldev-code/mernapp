@@ -1,0 +1,88 @@
+/* Wrapper */
+.suggested-wrapper {
+  margin: 10px 15px;
+  padding: 10px 0;
+}
+
+/* Heading */
+.suggested-heading {
+  font-family: 'poppins', serif;
+  letter-spacing: 0.3px;
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Horizontal scroll container */
+.suggested-scroll-container {
+  display: flex;
+  overflow-x: auto;  /* ✅ scroll enabled */
+  gap: 14px;
+  scroll-behavior: smooth;
+  padding-bottom: 6px;
+  scroll-snap-type: x mandatory;
+}
+
+.suggested-scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mini card */
+.suggested-mini-card {
+  flex: 0 0 auto;
+  width: 240px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #eee;
+  transition: transform 0.2s ease;
+  scroll-snap-align: start;
+  overflow: hidden;
+}
+
+.suggested-mini-card:hover {
+  transform: translateY(-0.5px);
+}
+
+/* Image */
+.suggested-image {
+  width: 100%;
+aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  background: #fafafa;
+}
+
+/* Info */
+.suggested-info {
+  padding: 8px;
+  font-family: 'Lato', sans-serif;
+}
+
+/* Title */
+.suggested-title {
+  font-size: 1.1rem;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #444;
+}
+
+/* Price */
+.suggested-price {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-top: 4px;
+  color: #b12704; /* nice Amazon-style red */
+}
+
+/* Responsive */
+@media (max-width: 560px) {
+  .suggested-heading {
+    font-size: 1.1rem;
+  }
+}

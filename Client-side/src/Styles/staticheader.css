@@ -1,0 +1,83 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap");
+
+/* Theme variables */
+:root {
+  --primary-gold: #d4af37;
+  --deep-brown: #4b2e1e;
+  --ivory: #fdf6e3;
+}
+
+/* Static Header */
+.static-header {
+  width: 100%;
+  background-color: var(--deep-brown);
+  border-bottom: 4px solid transparent;
+  border-image: linear-gradient(90deg, #d4af37, #f8e7b9, #d4af37) 1;
+  color: var(--ivory);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80px;
+  padding: 0 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+/* Content wrapper */
+.static-header-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Back button */
+.static-header-back {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: var(--ivory);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.static-header-back:hover {
+  color: var(--primary-gold);
+  transform: translateY(-50%) scale(1.05);
+}
+
+/* Logo */
+.static-virudhugal-logo {
+  height: 60px;
+  width: auto;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .static-virudhugal-logo {
+    height: 48px;
+  }
+
+  .static-header-back {
+    left: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .static-virudhugal-logo {
+    height: 40px;
+  }
+
+  .static-header-back {
+    left: 8px;
+  }
+}

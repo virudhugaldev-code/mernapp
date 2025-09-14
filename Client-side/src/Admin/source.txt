@@ -1,0 +1,116 @@
+yarn add react-admin ra-data-simple-rest
+# or npm install react-admin ra-data-simple-rest
+
+import React from 'react';
+import { Admin, Resource, ListGuesser, EditGuesser, Create } from 'react-admin';
+import simpleRestProvider from 'ra-data-simple-rest';
+
+const dataProvider = simpleRestProvider('https://api.yoursite.com');
+
+const AdminApp = () => (
+  <Admin basename="/admin" dataProvider={dataProvider}>
+    <Resource name="orders" list={ListGuesser} edit={EditGuesser} />
+    <Resource name="products" list={ListGuesser} edit={EditGuesser} create={Create} />
+  </Admin>
+);
+
+export default AdminApp;
+
+
+
+source 2
+app.post('/create-order', async (req, res) => {
+  const { customer, items, amount } = req.body;
+  const draft = await Order.create({
+    customer,
+    items,
+    totalAmount: amount / 100,
+    status: 'created'
+  });
+
+  const razorOrder = await razorpay.orders.create({
+    amount,
+    currency: 'INR',
+    receipt: `order_rcpt_${draft._id}`
+  });
+
+  // Link Razorpay Order with your internal DB draft
+  draft.razorpay_order_id = razorOrder.id;
+  await draft.save();
+
+  res.json({
+    orderId: draft._id,
+    razorpayOrderId: razorOrder.id,
+    amount: razorOrder.amount
+  });
+});
+
+
+app.post('/payment/callback', async (req, res) => {
+  const { razorpay_payment_id, razorpay_order_id, razorpay_signature } = req.body;
+
+  const generated_signature = crypto
+    .createHmac('sha256', process.env.RAZORPAY_KEY_SECRET)
+    .update(razorpay_order_id + '|' + razorpay_payment_id)
+    .digest('hex');
+
+  if (generated_signature !== razorpay_signature) {
+    return res.status(400).send("Invalid signature");
+  }
+
+  const order = await Order.findOneAndUpdate(
+    { razorpay_order_id },
+    {
+      status: 'paid',
+      razorpay_payment_id,
+      razorpay_signature
+    },
+    { new: true }
+  );
+
+  if (!order) return res.status(404).send("Order not found");
+
+  return res.redirect(`https://your-frontend.com/order-confirmation/${order._id}`);
+});
+
+source 3
+
+   http://rnili-61-2-84-28.a.free.pinggy.link
+   https://rnili-61-2-84-28.a.free.pinggy.link
+
+
+   dont rewrite the entire code just tell me what to change and where to change and (how does that work in 2 or 3 lines)
+
+    want the code to be provided in a more compact, embedded format within the chat, rather than in a large, separate code block.
+
+
+   Based on our conversation and your debugging logs, the problem you're facing is that your Mongoose query is not returning the correct order documents from your database. This is why the shipping and trackingId data isn't showing up on your frontend.
+
+The root cause is a data integrity issue with your order documents, not a problem with your code's logic.
+
+Here is the problem stated clearly as a prompt for you to address:
+
+Prompt for tomorrow:
+
+
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#fff" viewBox="0 0 24 24">
+                <path d="M7 18c-1.1 0-2 .9-2 
+                2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm10 
+                0c-1.1 0-2 .9-2 2s.9 2 
+                2 2 2-.9 2-2-.9-2-2zm-11.2-4h11.45c.75 
+                0 1.41-.41 1.75-1.03l3.58-6.49a.99.99 
+                0 0 0-.86-1.48H5.21l-.94-2H1v2h2l3.6 
+                7.59-1.35 2.45C4.52 14.37 5.48 16 7 
+                16h12v-2H7.42c-.14 0-.25-.11-.26-.24z"/>
+              </svg>
+
+
+ <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32">
+              <circle cx="12" cy="12" r="10" stroke="#fff" strokeWidth="2.5" fill="white" />
+              <circle cx="12" cy="9" r="3" fill="#d4af37" />
+              <path d="M6 18c0-2.2 2.7-4 6-4s6 
+              1.8 6 4" fill="#d4af37" />
+            </svg>
+
+
+Your Order.find() query is not returning the order document with the status 'shipped' and the shipping object. Analyze your database to confirm that the user field on that specific order document matches the req.userId being used in your query. If the user field is missing or contains a different ID, the query will not find the document. The problem is not with your code's populate() method, but with the data itself.

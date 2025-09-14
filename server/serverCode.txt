@@ -1,0 +1,208 @@
+import '../Styles/header.css'
+import '../Styles/sidenavbar.css'
+import { useContext, useState } from 'react'
+import { useNavigate, NavLink, useSearchParams, useLocation } from 'react-router-dom'
+import { AuthContext } from '../AuthContext' // adjust path if different
+
+const Header = () => {
+  const [search, setSearch] = useState('') // init to empty string
+  const [searchMessage, setSearchMessage] = useState(false)
+  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [showSearchOverlay, setShowSearchOverlay] = useState(false)
+  const [category, setCategory] = useState('All')
+  const [searchParams, setSearchParams] = useSearchParams()
+
+  const navigate = useNavigate()
+  const location = useLocation()
+  const { isAuthed, loadingAuth, logout } = useContext(AuthContext)
+
+
+  const next = encodeURIComponent((location.pathname + location.search) || '/')
+
+  const searchHandler = () => {
+    if (!search?.trim()) return
+
+    const params = new URLSearchParams(searchParams)
+    params.set('search', search.trim())
+
+    // If you want category to affect results:
+    if (category && category !== 'All') params.set('category', category)
+    else params.delete('category')
+
+    setSearchParams(params,{ replace: true })
+    navigate(`/product?${params.toString()}`)
+    setShowSearchOverlay(false)
+     setTimeout(() => {
+    window.scrollTo({ top: 200, behavior: 'smooth' });
+  }, 100);
+  }
+ 
+   const clearSearch = () => {
+  const params = new URLSearchParams(searchParams);
+  params.delete('search');
+  params.delete('category');
+  setSearchParams(params);
+  setSearch('');
+  setSearchMessage(false);
+  setShowSearchOverlay(false);
+};
+
+  const handleClick = () => {
+    if (loadingAuth) return
+    if (isAuthed) navigate('/profile')
+    else navigate(`/auth?mode=login&next=${next}`)
+  }
+
+  return (
+    <>
+    <div className="top-promo-bar">
+    <span className="promo-text">FREE Shipping | Easy Return | 100% Refund</span>
+  </div>
+      <nav>
+        {/* <div className="header-components"> */}
+          <div className="side-bar"
+            onClick={() => setSidebarOpen((prev) => !prev)}
+            aria-label="Open menu"
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => e.key === 'Enter' && setSidebarOpen((p) => !p)}
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 -960 960 960" width="28px" fill="#d4af37">
+              <path d="M120-680v-80h720v80H120Zm0 480v-80h720v80H120Zm0-240v-80h720v80H120Z"/>
+            </svg>
+          </div>
+
+          <div className="header-topic">
+            <div className="header-name"><img src="/Virudhugal_banner.jpg" alt="" className='static-virudhugal-logo'/></div>
+            {/* <div className="header-logo">
+              <svg xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 -960 960 960" width="28px" fill="#FFFFFF">
+                <path d="M280-120v-80h160v-124q-49-11-87.5-41.5T296-442q-75-9-125.5-65.5T120-640v-40q0-33 23.5-56.5T200-760h80v-80h400v80h80q33 0 56.5 23.5T840-680v40q0 76-50.5 132.5T664-442q-18 46-56.5 76.5T520-324v124h160v80H280Zm0-408v-152h-80v40q0 38 22 68.5t58 43.5Zm200 128q50 0 85-35t35-85v-240H360v240q0 50 35 85t85 35Zm200-128q36-13 58-43.5t22-68.5v-40h-80v152Zm-200-52Z"/>
+              </svg>
+            </div> */}
+          </div>
+
+          <div className="header-utils">
+            {/* User icon */}
+            <div onClick={handleClick} aria-label="Account" className='profile-area'>
+              <svg xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 -960 960 960" width="28px" fill="#d4af37">
+                <path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Zm80-80h480v-32q0-11-5.5-20T700-306q-54-27-109-40.5T480-360q-56 0-111 13.5T260-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T560-640q0-33-23.5-56.5T480-720q-33 0-56.5 23.5T400-640q0 33 23.5 56.5T480-560Zm0-80Zm0 400Z"/>
+              </svg>
+            </div>
+
+            {/* Search */}
+            {/* <div className="search-area" onClick={() => setShowSearchOverlay(true)} role="button" tabIndex={0}
+                 onKeyDown={(e) => e.key === 'Enter' && setShowSearchOverlay(true)} aria-label="Search">
+              <svg xmlns="http://www.w3.org/2000/svg" height="26px" viewBox="0 -960 960 960" width="26px" fill="#d4af37">
+                <path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/>
+              </svg>
+            </div> */}
+
+            {/* Cart */}
+            <NavLink to={'/cart'}>
+              <div className="cart-area">
+                <svg xmlns="http://www.w3.org/2000/svg" height="26px" viewBox="0 -960 960 960" width="26px" fill="#d4af37">
+                  <path d="M240-80q-33 0-56.5-23.5T160-160v-480q0-33 23.5-56.5T240-720h80q0-66 47-113t113-47q66 0 113 47t47 113h80q33 0 56.5 23.5T800-640v480q0 33-23.5 56.5T720-80H240Zm0-80h480v-480h-80v80q0 17-11.5 28.5T600-520q-17 0-28.5-11.5T560-560v-80H400v80q0 17-11.5 28.5T360-520q-17 0-28.5-11.5T320-560v-80h-80v480Zm160-560h160q0-33-23.5-56.5T480-800q-33 0-56.5 23.5T400-720ZM240-160v-480 480Z"/>
+                </svg>
+              </div>
+            </NavLink>
+          </div>
+        {/* </div> */}
+
+        {/* Search overlay */}
+        {showSearchOverlay && (
+  <div className="search-overlay" onKeyDown={(e) => e.key === 'Escape' && setShowSearchOverlay(false)}>
+    <div className="search-controls">
+      <div className="search-input-wrapper">
+        <input
+          type="text"
+          placeholder="Search by Product Name"
+          value={search}
+          onChange={(e) => {
+            setSearch(e.target.value)
+            setSearchMessage(true)
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') searchHandler()
+            if (e.key === 'Escape') {
+              setShowSearchOverlay(false)
+              setSearch('')
+              setSearchMessage(false)
+            }
+          }}
+          autoFocus
+          aria-label="Search input"
+        />
+        <button
+          className="close-search-btn"
+          onClick={() => {
+            setShowSearchOverlay(false)
+            setSearch('')
+            setSearchMessage(false)
+          }}
+          aria-label="Close search"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" height="18px" viewBox="0 0 24 24" width="18px" fill="#333">
+            <path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <button onClick={clearSearch} aria-label="Cancel search" className='cancel-search-btn'>
+      cancel search
+    </button>
+    {searchMessage && <div className="search-message-overlay">Press Enter to search</div>}
+  </div>
+)}
+
+        {/* Sidebar */}
+        <div className={`sidebar-panel${sidebarOpen ? ' open' : ''}`}>
+          <button className="close-btn" onClick={() => setSidebarOpen(false)} aria-label="Close menu">x</button>
+
+     
+
+          <NavLink to="/cart" onClick={() => setSidebarOpen(false)}>
+            <div>Cart</div>
+          </NavLink>
+         <NavLink
+  to={isAuthed ? "/profile" : "/auth"}
+  onClick={() => setSidebarOpen(false)}
+>
+  <div>Profile</div>
+</NavLink>
+          <NavLink to="/" onClick={() => setSidebarOpen(false)}>
+            <div>Home</div>
+          </NavLink>
+               {isAuthed ? (
+            <>
+              
+              <button
+                onClick={() => {
+                  logout?.()
+                  setSidebarOpen(false)
+                  navigate('/')
+                }}
+                className='login-sidebar'
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <button
+              onClick={() => {
+                navigate(`/auth?mode=login&next=${next}`)
+                setSidebarOpen(false)
+              }}
+              className='login-sidebar'
+            >
+              Login / Sign up
+            </button>
+          )}
+        </div>
+
+        {sidebarOpen && <div className="sidebar-overlay" onClick={() => setSidebarOpen(false)} />}
+      </nav>
+    </>
+  )
+}
+
+export default Header

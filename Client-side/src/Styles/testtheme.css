@@ -1,0 +1,99 @@
+/* Theme Colors */
+:root {
+  --gold: #D4AF37;
+  --deep-brown: #4B2E1E;
+  --burgundy: #800020;
+  --ivory: #FDF6E3;
+}
+
+
+.homepage {
+  text-align: center;
+}
+
+/* Hero Banner */
+.hero-banner {
+  background-image: url('/images/banner.jpg'); /* Replace with your uploaded banner */
+  background-size: cover;
+  background-position: center;
+  padding: 80px 20px;
+  color: var(--gold);
+}
+
+.site-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.tagline {
+  font-size: 20px;
+  font-style: italic;
+}
+
+.cta-button {
+  background-color: var(--burgundy);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+/* Featured Products */
+.featured-products {
+  padding: 60px 20px;
+}
+
+.section-title {
+  font-family: 'Merriweather', serif;
+  font-size: 32px;
+  margin-bottom: 40px;
+}
+
+.product-grid {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.product-card {
+  background-color: white;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  padding: 20px;
+  width: 280px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.product-name {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 20px;
+  margin: 10px 0;
+}
+
+.product-description {
+  font-size: 14px;
+  color: #333;
+}
+
+.buy-button {
+  background-color: var(--gold);
+  color: var(--deep-brown);
+  border: none;
+  padding: 10px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--deep-brown);
+  color: white;
+  padding: 20px;
+  font-size: 14px;
+}

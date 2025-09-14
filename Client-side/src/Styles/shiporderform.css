@@ -1,0 +1,116 @@
+.ship-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+}
+
+.ship-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px 25px;
+  width: 400px;
+  max-width: 90%;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  animation: fadeIn 0.3s ease;
+}
+
+.ship-card h2 {
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.ship-form label {
+  font-weight: bold;
+  margin: 10px 0 5px;
+  display: block;
+}
+
+.ship-form select,
+.ship-form input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.new-service-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: #0077cc;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn-primary {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background: #ccc;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-small {
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.btn-cancel {
+  background: #dc3545;
+  color: white;
+}
+.service-list {
+  margin: 10px 0;
+  border-top: 1px solid #eee;
+  padding-top: 8px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.service-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.btn-delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #dc3545;
+  font-size: 16px;
+}
+.btn-delete:hover {
+  color: #a71d2a;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: scale(0.95);}
+  to {opacity: 1; transform: scale(1);}
+}

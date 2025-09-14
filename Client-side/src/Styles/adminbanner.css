@@ -1,0 +1,127 @@
+  :root {
+                    --admin-gold: #D4AF37;
+                    --admin-deep-brown: #4B2E1E;
+                    --admin-burgundy: #800020;
+                    --admin-ivory: #FDF6E3;
+                }
+
+                .admin-banner-container {
+                    font-family: 'Lato', sans-serif;
+                    background-color: var(--admin-ivory);
+                    color: var(--admin-deep-brown);
+                    padding: 2rem;
+                    border-radius: 1rem;
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                    max-width: 800px;
+                    margin: 2rem auto;
+                }
+
+                .admin-banner-heading {
+                    font-family: 'Merriweather', serif;
+                    font-size: 2.5rem;
+                    color: var(--admin-deep-brown);
+                    text-align: center;
+                    margin-bottom: 2rem;
+                }
+
+                .admin-banner-form {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 1rem;
+                    margin-bottom: 2rem;
+                    padding: 1.5rem;
+                    background-color: #fff;
+                    border-radius: 0.75rem;
+                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+                }
+
+                .admin-banner-input-file {
+                    font-family: 'Lato', sans-serif;
+                    border: 2px dashed var(--admin-gold);
+                    border-radius: 0.5rem;
+                    padding: 1rem;
+                    background-color: #fcf8e8;
+                    cursor: pointer;
+                    text-align: center;
+                    transition: border-color 0.3s ease;
+                }
+
+                .admin-banner-input-file:hover {
+                    border-color: var(--admin-burgundy);
+                }
+
+                .admin-banner-button {
+                    font-family: 'Montserrat', sans-serif;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    padding: 0.75rem 1.5rem;
+                    background-color: var(--admin-burgundy);
+                    color: white;
+                    border: none;
+                    border-radius: 0.5rem;
+                    cursor: pointer;
+                    transition: background-color 0.3s ease, transform 0.2s ease;
+                }
+
+                .admin-banner-button:hover {
+                    background-color: #A6214B; /* A slightly lighter burgundy for hover effect */
+                    transform: translateY(-2px);
+                }
+
+                .admin-banner-list {
+                    list-style: none;
+                    padding: 0;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 1.5rem;
+                }
+
+                .admin-banner-item {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    background-color: #fff;
+                    padding: 1rem;
+                    border-radius: 0.75rem;
+                    border: 2px solid var(--admin-gold);
+                    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+                }
+
+                .admin-banner-image {
+                    max-width: 120px;
+                    height: auto;
+                    border-radius: 0.5rem;
+                    border: 1px solid #ddd;
+                }
+
+                .admin-banner-remove-button {
+                    font-family: 'Montserrat', sans-serif;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    background-color: #f44336;
+                    color: white;
+                    border: none;
+                    padding: 0.5rem 1rem;
+                    border-radius: 0.5rem;
+                    cursor: pointer;
+                    transition: background-color 0.3s ease;
+                }
+
+                .admin-banner-remove-button:hover {
+                    background-color: #d32f2f;
+                }
+                .admin-reorder-buttons{
+                    padding: 10px;
+                    background-color: #D4AF37;
+                    border:2px solid #d32f2f;
+                    border-radius: 5px;
+                    display: flex;
+                    justify-content: space-between;
+                    gap: 10px;
+                }
+                .admin-banner-updown-button{
+                    padding: 10px;
+                   background-color: #fff;
+                   border: none;
+                   border-radius: 5px;
+                }

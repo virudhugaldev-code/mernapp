@@ -1,0 +1,48 @@
+Royal Booster Awards – Theme Guide
+----------------------------------
+
+Color Palette:
+--------------
+Primary Color: Gold (#D4AF37) – for highlights, borders, and accents
+Secondary Color: Deep Brown (#4B2E1E) – for text and footer background
+Accent Color: Burgundy (#800020) – for buttons and call-to-actions
+Background/Base: Ivory (#FDF6E3) – for clean and elegant page background
+
+Font Styles:
+------------
+Logo / Brand Name:
+- Font: Cinzel Decorative or Playfair Display
+- Size: 36–48px
+- Style: Bold, elegant
+
+Headings (H1, H2):
+- Font: Merriweather or Libre Baskerville
+- Size: H1 – 32px, H2 – 24px
+- Style: Serif, semi-bold
+
+Body Text:
+- Font: Lato, Open Sans, or Poppins
+- Size: 16px
+- Style: Regular, easy to read
+
+Buttons / CTAs:
+- Font: Montserrat or Raleway
+- Size: 14–16px
+- Style: Bold, uppercase
+- Background: Burgundy or Gold
+- Text Color: White or Deep Brown
+
+Layout Suggestions:
+-------------------
+- Hero Banner with site title and tagline
+- Featured Products section with grid layout
+- Product Cards with image, name, description, and Buy button
+- Footer with copyright info
+
+Design Notes:
+-------------
+- Use gold for borders and product highlights
+- Keep background light and clean (Ivory)
+- Use serif fonts for headings to give a premium feel
+- Use sans-serif fonts for body text for readability
+- Buttons should stand out with bold colors and clear text

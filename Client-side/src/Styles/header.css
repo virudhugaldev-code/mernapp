@@ -1,0 +1,348 @@
+/* -------------------------------
+   Theme Colors
+--------------------------------*/
+:root {
+  --color-bg: #2c1a0f;         /* Dark brown */
+  --color-accent: #d4af37;     /* Gold */
+  --color-light: #fdf6e3;      /* Light cream */
+  --color-text: #ffffff;       /* White */
+  --color-muted: #888888;      /* Muted gray */
+}
+
+/* -------------------------------
+   Top Promo Bar
+--------------------------------*/
+.top-promo-bar {
+  background: var(--color-light);
+  color: var(--color-muted);
+  text-align: center;
+  padding: 6px 0;
+  font: 500 0.9rem 'Poppins', sans-serif;
+}
+
+/* -------------------------------
+   Search Bar
+--------------------------------*/
+.search-bar-container {
+  width: 100%;
+  /* background: var(--color-bg); */
+  padding: 12px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 2px solid var(--color-accent);
+}
+
+.nav-mail-phone a{
+  background-color: #800020;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border: 2px solid #800020;
+  border-radius: 5px;
+
+}
+.nav-mail-phone svg{
+  fill: var(--color-text);
+  cursor: pointer;
+  transition: transform 0.2s ease, fill 0.2s ease;
+} 
+.header-contact-icons {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  gap: 15px;
+  margin-left: 20px;
+}
+.nav-mail-phone{
+  display: flex;
+  gap: 10px;
+}
+.nav-cart-profile {
+  display: flex;
+  gap: 15px;
+  margin-left: auto; /* push cart/profile to extreme right */
+  align-items: center;
+}
+
+.search-input-wrapper {
+  display: flex;
+  width: 100%;
+  max-width: 700px;
+  border: 1px solid var(--color-accent);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--color-light);
+}
+
+.search-bar-container input {
+  outline: none;
+  flex: 1;
+  padding: 10px 14px;
+  border: none;
+  /* background: var(--color-light); */
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  color: var(--color-bg);
+}
+
+.search-bar-container input::placeholder {
+  color: var(--color-muted);
+}
+
+.search-button {
+  padding: 0 16px;
+  background: #800020;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: background 0.3s ease;
+}
+
+.search-button:hover {
+  background: #b8932c; /* darker gold */
+}
+
+.cancel-button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0 10px;
+  font-size: 16px;
+  color: var(--color-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.cancel-button:hover {
+  color: var(--color-accent);
+}
+
+/* Responsive Search Bar */
+@media (max-width: 600px) {
+  .search-bar-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .search-input-wrapper {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .search-button {
+    padding: 0 12px; /* reduce padding so icon never disappears */
+  }
+
+  .header-contact-icons {
+    margin-left: 0;
+    justify-content: center;
+  }
+
+}
+
+
+/* -------------------------------
+   Main Navigation
+--------------------------------*/
+.main-nav {
+  width: 100%;
+  height: 70px;
+  background: var(--color-bg);
+  background: linear-gradient(135deg, var(--burgundy) 40%, var(--deep-brown) 100%);
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 3px solid var(--color-accent);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  position: relative;
+}
+
+.nav-left,
+.nav-center {
+  display: flex;
+  align-items: center;
+}
+
+.nav-left {
+  gap: 1rem;
+}
+
+
+/* Logo */
+.static-virudhugal-logo {
+  height: 55px;
+  width: auto;
+}
+
+/* Links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li a {
+  color: var(--color-text);
+  text-decoration: none;
+  font: 500 1rem 'Montserrat', sans-serif;
+  transition: color 0.3s ease;
+}
+
+.nav-links li a:hover {
+  color: var(--color-accent);
+}
+
+/* -------------------------------
+   Utility Icons
+--------------------------------*/
+.profile-area,
+.cart-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font: 500 0.8rem 'Poppins', sans-serif;
+  cursor: pointer;
+  color: var(--color-bg);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+.cart-badge{
+  text-decoration: none;
+  color: var(--color-bg);
+}
+.profile-area:hover,
+.cart-area:hover {
+  transform: scale(1.05);
+  color: var(--color-accent);
+}
+
+.profile-area svg,
+.cart-area svg {
+  margin-bottom: 4px;
+}
+
+/* Hamburger (hidden desktop) */
+.side-bar-toggle {
+  display: none;
+  cursor: pointer;
+}
+
+.sidebar-panel {
+  position: fixed;
+  top: 0;
+  left: -270px; /* hidden by default */
+  width: 250px;
+  height: 100vh;
+  background: #fff;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.15);
+  padding: 20px;
+  transition: left 0.3s ease-in-out;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+}
+
+/* When sidebar is open */
+.sidebar-panel.open {
+  left: 0;
+}
+
+/* Close button */
+.sidebar-panel .close-btn {
+  font-size: 20px;
+  font-weight: bold;
+  color: #444;
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-left: auto;
+  margin-bottom: 15px;
+  transition: color 0.3s ease;
+}
+
+.sidebar-panel .close-btn:hover {
+  color: #d4af37; /* gold hover */
+}
+
+/* Sidebar links container */
+.sidebar-links-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+/* Nav links inside sidebar */
+.sidebar-links-container a {
+  text-decoration: none;
+  color: #333;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 10px 12px;
+  border-radius: 6px;
+  transition: background 0.3s, color 0.3s;
+  display: block;
+}
+
+/* Hover + active styles */
+.sidebar-links-container a:hover {
+  background: #f5f5f5;
+  color: #d4af37;
+}
+
+.sidebar-links-container a.active {
+  background: #d4af37;
+  color: #fff;
+}
+.nav-inside-sidebar{
+  list-style: none;
+  font-family: 'lato',sans-serif;
+}
+/* Sidebar login/logout button */
+.login-sidebar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #d4af37;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.login-sidebar:hover {
+  background: #b9972f; /* darker gold on hover */
+}
+
+/* -------------------------------
+   Responsive
+--------------------------------*/
+@media (max-width: 768px) {
+  .main-nav {
+    justify-content: flex-start;
+    padding: 0 1rem;
+  }
+
+  .nav-center,
+  .nav-right {
+    display: none;
+  }
+  
+  .side-bar-toggle {
+    display: block;
+  }
+}

@@ -1,0 +1,68 @@
+/* Wrapper */
+.related-products {
+  margin-top: 30px;
+  padding: 15px;
+}
+
+/* Heading */
+.related-products h3 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #333;
+}
+
+/* Grid layout */
+.related-product-list {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+/* Product card */
+.related-product-card {
+  background-color: #fff;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+}
+
+.related-product-card:hover {
+  cursor: pointer;
+  transform: translateY(-1px);
+  box-shadow: 0 0px 12px rgba(0,0,0,0.08);
+}
+
+/* Image */
+.related-product-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;  /* ✅ ensures square space */
+  object-fit: cover;    /* ✅ fills full width/height */
+  border-radius: 6px;
+  background: #fafafa;
+}
+
+/* Title */
+.related-product-card h4 {
+  font-family: 'Lato', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #444;
+  margin: 10px 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Price */
+.related-product-card p {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #b12704; /* clean red */
+  margin: 0;
+}

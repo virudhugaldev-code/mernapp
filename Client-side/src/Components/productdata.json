@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "title": "Golden Trophy",
+    "description": "A premium trophy for winners and champions.",
+    "price": "$49.99",
+    "image": "/assets/trophy1.jpg"
+  },
+  {
+    "id": 2,
+    "title": "Silver Cup",
+    "description": "Elegant silver cup for commemorative events.",
+    "price": "$39.99",
+    "image": "/assets/trophy1.jpg"
+  },
+  {
+    "id": 3,
+    "title": "Bronze Shield",
+    "description": "A classic bronze shield for team achievements.",
+    "price": "$29.99",
+    "image": "/assets/trophy1.jpg"
+  },
+  {
+    "id": 4,
+    "title": "Crystal Plaque",
+    "description": "A high-gloss plaque for corporate recognition.",
+    "price": "$59.99",
+    "image": "/assets/trophy1.jpg"
+  }
+]

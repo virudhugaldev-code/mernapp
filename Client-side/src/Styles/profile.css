@@ -1,0 +1,235 @@
+/* Color Palette */
+:root {
+  --primary-gold: #D4AF37;
+  --secondary-deep-brown: #4B2E1E;
+  --accent-burgundy: #800020;
+  --background-ivory: #FDF6E3;
+  --text-white: #FFFFFF;
+}
+
+
+/* Font Styles */
+.heading-merriweather {
+  font-family: 'Merriweather', 'Libre Baskerville', serif;
+  font-size: 24px; /* Default for mobile */
+  font-weight: 600;
+  color: var(--secondary-deep-brown);
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--primary-gold);
+  padding-bottom: 10px;
+}
+
+
+/* Layout and Structure */
+.profile-page {
+  min-width:100%;
+  margin: 20px auto; /* Adjust margin for mobile */
+  padding: 10px;
+}
+
+.profile-container {
+  display: flex;
+    height: 80vh;
+  gap: 30px; /* Adjust gap for mobile */
+  border-radius: 8px;
+  padding: 20px; /* Adjust padding for mobile */
+}
+
+.profile-details {
+  flex-grow: 1;
+  border: 1px solid var(--primary-gold);
+  padding: 15px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+}
+.profile-buttons{
+  margin-top: auto;
+}
+.profile-item {
+  margin-bottom: 15px;
+}
+
+.profile-item label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--secondary-deep-brown);
+}
+
+.edit-input {
+  outline: none;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: 'Lato', sans-serif;
+  background-color: #fcfaf4;
+  box-sizing: border-box; /* Ensures padding doesn't affect width */
+}
+
+.edit-input::placeholder {
+  color: #a09789;
+}
+
+
+
+.logout-btn , .edit-profile-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 10px;
+  width: 100%; /* Full width button on mobile */
+}
+.edit-profile-btn {
+     background-color: var(--primary-gold);
+  color: var(--secondary-deep-brown);
+}
+.logout-btn{
+    background-color: var(--accent-burgundy);
+  color: var(--text-white);
+  
+}
+.edit-profile-btn:hover {
+    background-color: #bfa85a;
+  color: var(--secondary-deep-brown);
+}
+.logout-btn:hover {
+  background-color: #5c001a;
+
+}
+
+.save-btn {
+  background-color: var(--primary-gold);
+  color: var(--secondary-deep-brown);
+}
+
+.save-btn:hover {
+  background-color: #bfa85a;
+}
+
+.orders-section {
+  padding: 20px;
+}
+
+.orders-section h2 {
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.order-card {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 15px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.order-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  gap: 10px;
+}
+
+.order-header p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.order-header .status {
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+.order-header .status.pending {
+  color: #f39c12;
+}
+.order-header .status.shipped {
+  color: #2980b9;
+}
+.order-header .status.delivered {
+  color: #27ae60;
+}
+.order-header .status.cancelled {
+  color: #e74c3c;
+}
+
+.order-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.order-item {
+  padding: 10px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+.item-title {
+  font-weight: 600;
+  margin: 0;
+}
+
+.item-details {
+  font-size: 0.9rem;
+  color: #555;
+  margin: 2px 0 0;
+}
+
+.tracking-info {
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+
+.tracking-info a {
+  color: #2980b9;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.tracking-info a:hover {
+  text-decoration: underline;
+}
+
+.tracking-service {
+  margin: 4px 0 0;
+  color: #555;
+  font-size: 0.8rem;
+}
+
+.no-orders-message {
+  color: #777;
+  font-style: italic;
+  margin-top: 10px;
+}
+.tracking-service-notes{
+  font-size: 0.8rem;
+  letter-spacing: 0.1px;
+}
+@media (max-width: 768px) {
+  .profile-container {
+    flex-direction: column;
+    height: auto; /* let content grow naturally */
+  }
+
+  .orders-section {
+    padding: 15px 10px;
+  }
+
+  .order-card {
+    padding: 12px;
+  }
+}

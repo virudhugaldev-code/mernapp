@@ -1,0 +1,416 @@
+/* Import fonts & slick styles */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Libre+Baskerville:wght@700&family=Lato:wght@400;700&family=Montserrat:wght@700&display=swap');
+@import "slick-carousel/slick/slick.css";
+@import "slick-carousel/slick/slick-theme.css";
+
+/* Theme variables */
+:root {
+  --gold: #D4AF37;
+  --deep-brown: #4B2E1E;
+  --burgundy: #800020;
+  --ivory: #FDF6E3;
+  --max-body-width: 900px;
+}
+/* pop up*/
+/* Styles for the cart popup */
+
+
+
+
+
+
+
+
+.product-detail-container {
+  width: 100%;
+  max-width: var(--max-body-width);
+  margin: 0 auto;
+  padding: 16px;
+  background: var(--ivory);
+  box-shadow: 0 0 12px rgba(0,0,0,0.1);
+  border-radius: 12px;
+  font-family: 'Lato', sans-serif;
+  color: var(--deep-brown);
+  box-sizing: border-box;
+}
+/* Styles for the main large image */
+.main-image-wrapper {
+  padding: 20px;
+  margin-bottom: 1rem;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.main-image-wrapper img {
+  width: 60%;
+  height: auto;
+  max-height: 280px; /* Adjust as needed */
+  object-fit: contain;
+}
+.main-product-image {
+  width: 100%;
+  max-height: 500px; /* Adjust as needed */
+  object-fit: contain;
+}
+
+/* Container for the small thumbnails */
+.thumbnail-wrapper {
+  display: flex;
+  gap: 10px; /* Spacing between thumbnails */
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Styles for individual thumbnail items */
+.thumbnail-item {
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+.thumbnail-image {
+  width: 80px; /* Adjust thumbnail size as needed */
+  height: 80px; /* Adjust thumbnail size as needed */
+object-fit: cover; /* fills container better */
+  display: block; }
+
+/* Highlight for the active thumbnail */
+.thumbnail-item.active {
+  border-color: #800020; /* Highlight color */
+}
+
+/* Responsive typography: fluid font-size using clamp */
+.product-detail-title {
+  font-family: 'lato', serif;
+  font-size: clamp(1.2rem, 5vw, 2rem);
+  text-transform: capitalize;
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 0.5em;
+}
+.tagline {
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  font-style: italic;
+  color: var(--deep-brown);
+  text-align: center;
+  margin-bottom: 1em;
+}
+
+
+
+/* Product info and price */
+.product-info {
+  text-align: center;
+  margin-top: 1.25em;
+}
+.product-detail-price {
+  text-align: center;
+  font-size: 1.5rem;
+  color: var(--deep-brown);
+  color: #800020; /* Burgundy */
+  font-family: lato, sans-serif;
+  font-weight: 100;
+  margin: 0.5em 0;
+}
+
+
+/* Description heading & copy */
+.product-description, .product-inches {
+  margin-top: 1.5em;
+  padding: 0 15px;
+  text-align: center;
+}
+.product-description-header, .product-inches-header {
+  font-family: 'Lato', serif;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--deep-brown);
+  margin-bottom: 0.5em;
+  letter-spacing: 0.75px;
+  text-align: left;
+}
+.product-description-text {
+  width: 100%;
+  padding: 0 5px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  white-space: normal;
+  text-align: justify;}
+/* Inches Text */
+.product-inches-list{
+  letter-spacing: 0.3px;
+  font-family: 'Lato', sans-serif;
+  text-transform: capitalize;
+  font-size: 1rem;
+  color: #777; /* Kept for contrast, but can be updated to #4B2E1E */
+  margin-bottom: 12px;
+  text-align: center;
+}
+.product-inches-list div{
+  margin: 5px;
+}
+.product-inches-bold{
+  font-weight: bold;
+  color: var(--deep-brown);
+}
+/* Size selector */
+.size-selector {
+  margin-top: 1.5em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.size-options {
+  display: flex;
+  gap: 0.5em;
+  margin: 0.5em 0;
+}
+.size-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--deep-brown);
+  background: #fff;
+  color: var(--deep-brown);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.size-btn.selected {
+  background: var(--deep-brown);
+  color: #fff;
+}
+.size-error {
+  color: red;
+  font-size: 0.9rem;
+}
+
+/* Add to cart button */
+.add-to-cart-btn {
+  margin-top: 1em;
+  background: linear-gradient(90deg, #D4AF37, #F8E7B9, #D4AF37);
+  color: var(--burgundy);
+  padding: 12px 24px;
+  border: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.70px;
+  text-transform: uppercase;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.add-to-cart-btn:hover {
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+}
+
+/*out of stock*/
+.size-btn.out-of-stock {
+    opacity: 0.5;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+/* Larger layouts: adjust padding and text size via media queries */
+@media (min-width: 481px) {
+  .product-detail-container {
+    padding: 24px;
+  }
+  .product-description-text {
+    padding: 0 10px;
+    font-size: 1rem;
+  }
+  .productdetail-image{
+    max-height: 200px;
+  }
+}
+@media (max-width:560px){
+ .product-description-header , .product-inches-header{
+  font-size: 1rem;
+ }
+ .product-detail-price{
+  font-size: 1rem;
+ }
+ .add-to-cart-btn{
+  font-size: 0.8rem;
+ }
+}
+
+
+
+/*
+ * Updated Popup Styles with a darker overlay and wider layout.
+ */
+
+/* ==================================== */
+/* OVERLAY STYLES                       */
+/* ==================================== */
+.cart-popup-overlay {
+  /* Positions the overlay to cover the entire viewport */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Darker black background */
+  background-color: rgba(0, 0, 0, 0.8);
+  /* Blurs the content behind the popup */
+  backdrop-filter: blur(5px);
+  /* Ensures the overlay is above all page content */
+  z-index: 1050;
+  /* Simple fade-in animation for a smooth appearance */
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* ==================================== */
+/* POPUP CONTAINER STYLES               */
+/* ==================================== */
+
+.cart-popup,
+.already-in-cart-popup {
+  /* Centers the popup in the middle of the screen */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  background-color: var(--ivory); /* Ivory background */
+  padding: 2.5rem 3.5rem;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  border: 2px solid var(--gold); /* Gold border */
+  
+  /* Increased max-width for better spacing */
+  max-width: 550px;
+  width: 90%; /* Responsive width for smaller screens */
+
+  /* Ensures popup is on top of the overlay */
+  z-index: 1060;
+
+  /* Animation for the popup container itself */
+  animation: fadeIn 0.3s ease-in-out, scaleUp 0.3s ease-in-out;
+}
+
+/* Specific adjustments for the "already in cart" popup */
+.already-in-cart-popup {
+  padding: 2rem;
+  max-width: 450px;
+  width: 90%;
+}
+
+/* ==================================== */
+/* POPUP CONTENT STYLES                 */
+/* ==================================== */
+
+.cart-popup p,
+.already-in-cart-popup p {
+  font-family: 'Lato', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  color: var(--deep-brown);
+}
+
+.highlighted-product {
+  font-weight: 600;
+  color: var(--burgundy);
+  text-transform: capitalize;
+  font-family: 'Montserrat', sans-serif;
+  padding: 2px 6px;
+  border-radius: 6px;
+  display: block;
+}
+
+.product-img-popup {
+  border-radius: 15px;
+  height: 100px;
+  width: 100px;
+  object-fit: cover;
+}
+
+/* ==================================== */
+/* BUTTON STYLES                        */
+/* ==================================== */
+
+.popup-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap; /* Allows buttons to wrap on small screens */
+}
+
+.popup-buttons button {
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.popup-stay-btn, .close-popup-btn {
+  background-color: transparent;
+  color: var(--deep-brown);
+  border: 2px solid var(--gold);
+}
+
+.popup-stay-btn:hover, .close-popup-btn:hover {
+  background-color: var(--gold);
+  color: var(--ivory);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.popup-cart-btn {
+  background-color: var(--burgundy);
+  color: white;
+  border: 2px solid var(--burgundy);
+}
+
+.popup-cart-btn:hover {
+  background-color: #66001a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ==================================== */
+/* ANIMATIONS                           */
+/* ==================================== */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+  from { transform: translate(-50%, -50%) scale(0.9); }
+  to { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* ==================================== */
+/* RESPONSIVENESS                       */
+/* ==================================== */
+@media (max-width: 600px) {
+  .cart-popup,
+  .already-in-cart-popup {
+    padding: 1.5rem;
+    max-width: 95%;
+  }
+
+  .popup-buttons {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .popup-buttons button {
+    width: 100%;
+  }
+}

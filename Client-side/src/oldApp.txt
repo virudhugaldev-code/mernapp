@@ -1,0 +1,289 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Merriweather:wght@400;700&family=Montserrat:wght@500;700&family=Poppins:wght@400;500;600&display=swap');
+
+/* --- Top Promotional Bar --- */
+.top-promo-bar {
+  background-color: #f5f5f5;
+  color: #555;
+  text-align: center;
+  padding: 8px 0;
+  font-size: 0.9rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+}
+
+/* --- Main Navigation Bar --- */
+.main-nav {
+  width: 100%;
+  background-color: #4B2E1E;
+  border-bottom: 4px solid transparent;
+  border-image: linear-gradient(90deg, #D4AF37, #F8E7B9, #D4AF37) 1;
+  color: #FDF6E3;
+  font-family: 'Merriweather', serif;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+  padding: 0 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+/* --- Navigation Sections --- */
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-center {
+  display: flex;
+  align-items: center;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* --- Logo and Title --- */
+.static-virudhugal-logo {
+  height: 60px;
+  width: auto;
+}
+
+/* --- Main Navigation Links (for desktop) --- */
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li a {
+  color: inherit;
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.nav-links li a:hover {
+  color: #D4AF37;
+}
+
+/* --- Utility Icons --- */
+.search-area,
+.profile-area,
+.cart-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  color: #FDF6E3;
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 0.8rem;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.search-area:hover,
+.profile-area:hover,
+.cart-area:hover {
+  transform: scale(1.05);
+  color: #D4AF37;
+}
+
+.search-area svg,
+.profile-area svg,
+.cart-area svg {
+  margin-bottom: 4px;
+}
+
+/* Hide hamburger menu on desktop */
+.side-bar-toggle {
+  display: none;
+}
+
+/* --- Search Overlay --- */
+.search-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.search-controls {
+  width: 80%;
+  max-width: 500px;
+}
+
+.search-input-wrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-top: 30px;
+  position: relative;
+}
+
+.search-input-wrapper input {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: none;
+  font-family: 'Poppins', sans-serif;
+  padding-right: 40px; 
+}
+
+.close-search-btn {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #888;
+  font-size: 1.2rem;
+  z-index: 10;
+}
+
+.cancel-search-btn {
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: 4px;
+  background: #800020;
+  color: #fff;
+  cursor: pointer;
+}
+
+.search-message-overlay {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: #FDF6E3;
+  background: #800020;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* --- Sidebar --- */
+.sidebar-panel {
+  position: fixed;
+  top: 0;
+  right: -250px;
+  width: 250px;
+  height: 100%;
+  background-color: #4B2E1E;
+  color: #FDF6E3;
+  padding: 20px;
+  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.5);
+  transition: right 0.3s ease;
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sidebar-panel.open {
+  right: 0;
+}
+
+.sidebar-panel .close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: #FDF6E3;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.sidebar-panel a,
+.sidebar-panel button {
+  text-decoration: none;
+  color: #FDF6E3;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background-color 0.2s ease;
+}
+
+.sidebar-panel a:hover,
+.sidebar-panel button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.login-sidebar {
+  background-color: #D4AF37;
+  color: #4B2E1E;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.login-sidebar:hover {
+  background-color: #f8e7b9;
+}
+
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 2500;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+  .main-nav {
+    justify-content: space-between;
+    padding: 0 1rem;
+  }
+
+  .nav-left {
+    flex-grow: 1;
+    justify-content: center;
+  }
+
+  .nav-center,
+  .nav-right {
+    display: none;
+  }
+
+  .side-bar-toggle {
+    display: block;
+    position: static;
+    transform: none;
+    cursor: pointer;
+  }
+}
+
+
+
+
+
+
+button:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 2px;
+}

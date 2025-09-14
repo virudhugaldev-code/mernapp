@@ -1,0 +1,187 @@
+/* src/Styles/adminorder.css */
+
+.admin-order-page {
+  padding: 20px;
+}
+
+.admin-order-page h1 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.orders-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.order-card {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
+}
+
+.order-card h3 {
+  margin-top: 0;
+  color: #4e4e8a;
+}
+
+.order-card p {
+  margin: 5px 0;
+}
+
+.order-card .items ul {
+  padding-left: 18px;
+  margin-top: 5px;
+}
+
+.order-date {
+  margin-top: 10px;
+  font-size: 0.9em;
+  color: #888;
+}
+
+
+/*Latest Admin 
+ Orders Stylings*/
+
+/* --- General Page and Section Styling --- */
+.admin-order-page {
+    padding: 20px;
+}
+
+.admin-page-title {
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.admin-orders-section {
+    margin-top: 40px;
+}
+
+.admin-section-title {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.admin-loading-text, .admin-no-orders-text {
+    text-align: center;
+    color: #888;
+    font-style: italic;
+}
+
+/* --- Navigation Bar --- */
+.admin-order-nav-control {
+    color: black;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 15px;
+}
+
+.admin-nav-button {
+    background-color: var(--primary-color);
+    color: black;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.active{
+    background-color: var(--gold);
+    color: white;
+}
+/* --- Order Card Styling --- */
+.admin-orders-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.admin-order-card {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
+}
+
+.admin-order-card h3 {
+    margin-top: 0;
+    color: #4e4e8a;
+}
+
+.admin-order-card p {
+    margin: 5px 0;
+}
+
+.admin-order-card .admin-items ul {
+    padding-left: 18px;
+    margin-top: 5px;
+}
+
+.admin-order-date {
+    margin-top: 10px;
+    font-size: 0.9em;
+    color: #888;
+}
+
+/* --- Status Badges --- */
+.admin-order-status-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: white;
+    font-size: 0.9em;
+    font-weight: normal;
+}
+
+.admin-status-current {
+    background-color: #198754; /* Green for created/paid */
+}
+
+.admin-status-shipped {
+    background-color: #0d6efd; /* Blue for shipped */
+}
+
+.admin-status-delivered {
+    background-color: #6c757d; /* Gray for delivered */
+}
+
+/* --- Action Buttons --- */
+.admin-order-actions {
+    margin-top: 15px;
+    text-align: right;
+}
+
+.admin-btn-shipped, .admin-btn-delivered {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+    transition: background-color 0.2s ease;
+}
+
+.admin-btn-shipped {
+    background-color: #0d6efd;
+}
+
+.admin-btn-shipped:hover {
+    background-color: #0a58ca;
+}
+
+.admin-btn-delivered {
+    background-color: #198754;
+}
+
+.admin-btn-delivered:hover {
+    background-color: #157347;
+}

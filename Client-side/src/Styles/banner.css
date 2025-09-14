@@ -1,0 +1,88 @@
+.hero-slider {
+  width: 100%;
+  max-width: 100%;
+  margin-left: calc((100% - 100vw) / -2);
+}
+
+.hero-slick-list,
+.hero-slick-track {
+  width: 100% !important;
+}
+
+.hero-slide {
+  position: relative;
+  height: 50vh; /* adjust to taste */
+  object-fit: contain;
+  overflow: hidden;
+}
+
+.hero-image {
+  display: block;
+  height: 100%;
+ 
+  object-position: center top;
+}
+
+.hero-caption {
+  position: absolute;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: clamp(1.5rem, 6vw, 3.5rem);
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+  text-align: center;
+  width: 90%;
+  max-width: 800px;
+  padding: 0 1rem;
+}
+.hero-slider,
+.hero-slick-list,
+.hero-slick-track,
+.hero-slide img {
+  width: 100% !important;
+  padding: 0;
+  margin: 0;
+}
+.slick-dots {
+  bottom: 5px;
+  text-align: center;
+  margin: 0;        /* Reset default margins */
+  padding: 0;       /* Reset default padding */
+}
+
+/* Base dot styling */
+.slick-dots li button:before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #888;
+  opacity: 0.6;
+}
+
+/* Active dot styling */
+.slick-dots li.slick-active button:before {
+  background-color: #ffffff;
+  opacity: 1;
+}
+
+
+@media (max-width:568px){
+    .hero-slide{
+    height: 30vh; /* adjust to taste */
+    object-fit: contain;
+    }
+   .slick-dots {
+    bottom: 5px;
+  }
+  .slick-dots li button:before {
+    width: 6px;
+    height: 6px;
+    background-color: #fff;
+    border: 1px solid black;
+    opacity: 0.8;
+  }
+
+}

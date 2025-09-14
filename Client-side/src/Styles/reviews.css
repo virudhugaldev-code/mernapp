@@ -1,0 +1,159 @@
+/* Review Section Styles */
+.reviews-section {
+  background: var(--ivory, #FFFFF0); /* fallback ivory */
+  padding: 2rem;
+  border-radius: 1rem;
+  margin-top: 2rem;
+  font-family: 'Poppins', sans-serif;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Section Header */
+.reviews-section h3 {
+  font-family: 'Lato', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--burgundy, #800020);
+  margin-bottom: 1rem;
+}
+
+/* Each review box */
+.review-box {
+  background: #fff;
+  border-left: 4px solid var(--gold, #D4AF37);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 0.5rem;
+  transition: transform 0.2s ease;
+}
+
+.review-box:hover {
+  transform: translateY(-2px);
+}
+
+.review-box strong {
+  color: var(--burgundy, #800020);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.review-box p {
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+  color: #333;
+  font-family: 'Lato', sans-serif;
+}
+
+/* Review button */
+.review-btn {
+  background: var(--burgundy, #800020);
+  color: var(--ivory, #FFFFF0);
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 2rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: all 0.3s ease;
+}
+
+.review-btn:hover {
+  background: var(--gold, #D4AF37);
+  color: var(--burgundy, #800020);
+}
+
+/* Review Form container */
+.review-form {
+  background: #fff;
+  border: 1px solid #eee;
+  padding: 1.2rem;
+  border-radius: 0.75rem;
+  margin-top: 1rem;
+  font-family: 'Lato', sans-serif;
+}
+
+.review-form h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.8rem;
+  color: var(--burgundy, #800020);
+}
+
+/* Stars */
+.review-form .stars {
+  font-size: 1.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.review-form .stars span {
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.review-form .stars span:hover {
+  color: var(--gold, #D4AF37);
+}
+
+/* Textarea */
+.review-form textarea {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 0.5rem;
+  resize: none;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+/* Submit button */
+.review-form button {
+  background: var(--gold, #D4AF37);
+  color: var(--burgundy, #800020);
+  padding: 0.5rem 1.2rem;
+  border: none;
+  border-radius: 2rem;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.3s ease;
+}
+
+.review-form button:hover {
+  background: var(--burgundy, #800020);
+  color: var(--ivory, #FFFFF0);
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: .5rem;
+}
+
+.review-user {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.review-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: var(--ivory, #FFFFF0);
+  border: 1px solid rgba(128,0,32,0.2);
+  border-radius: 50%;
+}
+
+.review-name {
+  color: var(--burgundy, #800020);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+}
+
+.review-stars {
+  font-family: 'Lato', sans-serif;
+  color: #333;
+}

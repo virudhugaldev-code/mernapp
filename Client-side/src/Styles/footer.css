@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Libre+Baskerville:wght@700&family=Lato:wght@400;700&family=Montserrat:wght@700&display=swap');
+
+:root {
+  --gold: #D4AF37;
+  --deep-brown: #4B2E1E;
+  --burgundy: #800020;
+  --ivory: #FDF6E3;
+
+  --font-heading: 'Lato', serif;
+  --font-body: 'Lato', sans-serif;
+  --font-button: 'lato', sans-serif;
+
+  --accent-link: var(--gold);
+  --bg-footer: var(--deep-brown);
+  --text-footer: var(--ivory);
+}
+
+/* Footer container */
+.footer-container {
+  font-family: var(--font-body);
+  background-color: var(--bg-footer);
+  color: var(--text-footer);
+  padding: 3em 1.5em;
+  border-top: 4px solid transparent;
+  border-image: linear-gradient(90deg, #D4AF37, #F8E7B9, #D4AF37) 1;
+}
+
+/* Brand / logo text */
+.footer-brand {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 1.5em;
+  text-align: center;
+}
+
+/* Footer headings */
+.footer-container h1,
+.footer-container h2,
+.footer-container h3,
+.footer-container h4 {
+  font-weight: 700;
+  color: var(--gold);
+  font-size: 1.5rem;
+  margin-bottom: 0.75em;
+}
+
+/* Footer navigation grid layout */
+.footer-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 2em;
+  margin-bottom: 2.5em;
+}
+
+/* Section titles */
+.footer-section h4 {
+  font-size: 1.2rem;
+  color: var(--gold);
+  margin-bottom: 0.6em;
+}
+
+/* Links */
+.footer-section a {
+  display: block;
+  margin: 0.4em 0;
+  color: var(--gold);
+  text-decoration: none;
+  transition: color 0.2s;
+  font-size: 0.95rem;
+}
+
+.footer-section a:hover {
+  color: var(--ivory);
+  text-decoration: underline;
+}
+
+/* Paragraph text */
+.footer-section p {
+  margin: 0.4em 0;
+  font-size: 0.95rem;
+}
+
+/* Newsletter form styles */
+.footer-section.newsletter form {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-section.newsletter input {
+  padding: 0.6em;
+  margin-bottom: 0.6em;
+  border: none;
+  border-radius: 4px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+
+.footer-section.newsletter button {
+  padding: 0.6em;
+  background-color: var(--burgundy);
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 4px;
+  font-family: var(--font-button);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.footer-section.newsletter button:hover {
+  background-color: #660018;
+}
+
+/* Social icon links */
+.social-icons a {
+  margin-right: 0.6em;
+  font-size: 1.3rem;
+  color: var(--text-footer);
+  transition: color 0.2s;
+}
+
+.social-icons a:hover {
+  color: var(--gold);
+}
+
+/* Bottom section flex layout */
+.footer-bottom {
+  margin-top: 2em;
+  border-top: 1px solid #a67c52;
+  padding-top: 1.25em;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.footer-bottom p {
+  margin: 0.25em;
+}
+
+/* Responsive adjustments for small screens */
+@media (max-width: 600px) {
+  .footer-nav {
+    grid-template-columns: 1fr;
+    gap: 1.5em;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-brand {
+    font-size: 1.75rem;
+  }
+
+  .footer-section h4 {
+    font-size: 1.1rem;
+  }
+
+  .footer-section a,
+  .footer-section p {
+    font-size: 0.9rem;
+  }
+}
